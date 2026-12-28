@@ -1,0 +1,50 @@
+name: Publish verified model packages
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/library-release.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: library-release
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check packages, publish and record asset URLs
+        run: |
+          set -eu
+          python - <<'PY'
+          import json, hashlib, pathlib, zipfile
+          d=json.load(open('catalog.json'))
+          for x in d['collections']:
+              assert hashlib.sha256(pathlib.Path(x['archive']).read_bytes()).hexdigest()==x['sha256']
+          for f in pathlib.Path('assets').glob('*.zip'):
+              with zipfile.ZipFile(f) as z:
+                  assert z.testzip() is None and 'LICENSE.md' in z.namelist()
+                  assert 'Common' in f.name or '00-YOHANDLE.html' in z.namelist()
+          print(len(d['collections']), 'collections')
+          PY
+          tag=v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --draft --title "$(jq -r .title catalog.json)" --notes "$(jq -r .description catalog.json)
+
+          Download one ZIP per collection. Распакуйте ZIP и откройте 00-YOHANDLE.html. Условия использования включены в архивы."
+          fi
+          if [ "$(gh release view "$tag" --json isDraft -q .isDraft)" = true ]; then
+            gh release upload "$tag" assets/*.zip --clobber
+            gh release edit "$tag" --draft=false --latest
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/releases/tags/$tag" --jq '.assets | map({name,size,browser_download_url})' > release-assets.json
+          python - <<'PY'
+          import json,pathlib
+          a=json.load(open('release-assets.json'))
+          assert {i['name']:i['size'] for i in a}=={p.name:p.stat().st_size for p in pathlib.Path('assets').glob('*.zip')}
+          PY
+          git add release-assets.json
+          git diff --cached --quiet || git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' commit -m 'Record verified release assets'
+          git push origin HEAD:main
