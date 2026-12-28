@@ -1,5 +1,7 @@
 # Чертежи мебельных ручек YOHANDLE — скачать DWG и PDF
 
+[Подбор по артикулу и межцентровому расстоянию](https://mustafin-artem.github.io/YOHANDLE-3ds-Max-Furniture-Handles/select.html) · [JSON для конструкторов](https://mustafin-artem.github.io/YOHANDLE-3ds-Max-Furniture-Handles/handles.v1.json)
+
 Скачать чертежи мебельных ручек YOHANDLE бесплатно. 18 DWG и 60 листов PDF с размерами в миллиметрах по 17 коллекциям для проектирования мебели.
 
 Для работы с чертежами в AutoCAD и импорта в Archicad выбирайте DWG. В архивах 18 DWG и 60 листов PDF. Размеры в PDF указаны в мм. Для Comfort межосевым 96, 128 и 192 мм соответствуют габариты 110, 144 и 208 мм. Перед присадкой проверь изделие и размеры. Геометрия и вторичные размеры DWG в CAD не проверены. Для AutoCAD и импорта в Archicad используйте DWG. Импорт не проверен.
