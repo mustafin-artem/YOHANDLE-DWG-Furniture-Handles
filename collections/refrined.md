@@ -1,6 +1,6 @@
 # YOHANDLE Refrined — Чертежи мебельных ручек DWG и PDF
 
-2 DWG · 5 PDF · [Скачать ZIP / Download](https://raw.githubusercontent.com/mustafin-artem/YOHANDLE-DWG-Furniture-Handles/main/assets/YOHANDLE-Refrined-Furniture-Handles-DWG-PDF.zip)
+2 DWG · 5 PDF · [Скачать ZIP / Download](https://github.com/mustafin-artem/YOHANDLE-DWG-Furniture-Handles/releases/download/v1.0.0/YOHANDLE-Refrined-Furniture-Handles-DWG-PDF.zip)
 
 Распакуйте ZIP и откройте **00-YOHANDLE.html** для перехода к фотографиям и ценам. / Open **00-YOHANDLE.html** in your browser for the catalog link.
 
